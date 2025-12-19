@@ -27,7 +27,11 @@ public class SecurityConfig {
 
                 // públicos
                 .requestMatchers("/health").permitAll()
-                .requestMatchers("/auth/**").permitAll()
+                .requestMatchers(HttpMethod.POST, "/auth/login").permitAll()
+                .requestMatchers(HttpMethod.POST, "/auth/register").permitAll()
+
+                // SOLO ADMIN puede crear veterinarios
+                .requestMatchers(HttpMethod.POST, "/auth/register-vet").hasRole("ADMIN")
 
                 // protegidos por rol
                 .requestMatchers("/admin/**").hasRole("ADMIN")
